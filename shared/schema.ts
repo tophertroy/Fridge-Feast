@@ -1,18 +1,29 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const recipes = pgTable("recipes", {
+  id: serial("id").primaryKey(),
+  ingredients: text("ingredients").notNull(),
+  recipeData: jsonb("recipe_data").notNull(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const insertRecipeSchema = createInsertSchema(recipes).pick({
+  ingredients: true,
+  recipeData: true,
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type Recipe = {
+  title: string;
+  description: string;
+  ingredients: string[];
+  instructions: string[];
+  cookingTime: string;
+  difficulty: string;
+};
+
+export type GenerateRecipeRequest = {
+  ingredients: string[];
+};
+
+export type GenerateRecipeResponse = Recipe[];
