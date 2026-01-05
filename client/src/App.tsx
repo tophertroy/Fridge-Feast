@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
 
+import FooterLogo from "@/components/FooterLogo";
+
 function Router() {
   return (
     <Switch>
@@ -21,6 +23,7 @@ function App() {
       <TooltipProvider>
         <Router />
         <Toaster />
+        <FooterLogo />
       </TooltipProvider>
     </QueryClientProvider>
   );
