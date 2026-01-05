@@ -1,4 +1,4 @@
-import zapwonkLogo from "@assets/Untitled_1767627335221.png";
+import zapwonkLogo from "@assets/Untitled_-_January_05,_2026_at_10.06.17_1767627588274.png";
 
 export default function FooterLogo() {
   return (
@@ -7,7 +7,7 @@ export default function FooterLogo() {
         <img 
           src={zapwonkLogo} 
           alt="ZapWonk Logo" 
-          className="w-12 h-12 object-contain brightness-0 invert" 
+          className="w-12 h-12 object-contain" 
         />
       </div>
     </div>
